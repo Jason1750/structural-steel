@@ -1,10 +1,12 @@
-// 4.5 m 喉口气楼加工几何。单位 mm。x=0 为气楼中线，z=0 为主梁屋脊顶面，柱脚 z=350。
+// 4.5 m 喉口气楼加工几何。单位 mm。x=0 为气楼中线，z=0 为放样基准（托梁顶面以下 350），托梁顶面 z=350，主梁屋脊顶面 z=ZR。
 // 所有构件先算左半（x<0），再镜像。剖面图、3D、下料表共用这一份几何。
 const Fab = (() => {
   const D = Math.PI / 180, SL = 8 * D, c8 = Math.cos(SL), s8 = Math.sin(SL);
   const add = (p, d, k) => [p[0] + d[0] * k, p[1] + d[1] * k], sub = (p, q) => [p[0] - q[0], p[1] - q[1]], len = d => Math.hypot(d[0], d[1]), unit = d => { const l = len(d); return [d[0] / l, d[1] / l]; };
   const cross = (a, b) => a[0] * b[1] - a[1] * b[0];
   const Z0 = 350, X = 2250, S1 = 75, S2 = 50, S3 = 40, BAY = 2500;
+  // 主体：短柱 TCTZ 内侧边（x=2150）自主梁顶 387；托梁高 HB 暂按 250；主梁 H450×200×6×10，坡 8%
+  const HS = 387, HB = 250, ZS = Z0 - HB, ZR = ZS - HS + .08 * (X - 100);
   // ---- 弧肋外缘：四段相切圆弧（t 为自圆心起算的角度，逆时针，度）
   const A = { c: [-2800, 2458], R: 1420 }, u = t => [Math.cos(t * D), Math.sin(t * D)];
   const t0 = 107.0, t1 = 206, t2 = 221, RU = 7300, RB = 3375, RC = 2400;
@@ -71,11 +73,11 @@ const Fab = (() => {
   const pl = (p, segs) => { const P = [p]; for (const [l, a] of segs) { const q = P[P.length - 1]; P.push([q[0] + l * Math.cos(a * D), q[1] + l * Math.sin(a * D)]); } return P; };
   const gB = add(P0, [c8, s8], S2 / 2);                            // 天沟底外角 = 立撑内侧面与挑臂顶面交点
   const GUT = [add(add(gB, upw, 135), [c8, s8], 10), add(gB, upw, 135), gB, add(gB, [c8, s8], 160), add(add(gB, [c8, s8], 160), upw, 75), add(add(add(gB, [c8, s8], 160), upw, 75), [c8, s8], 50)];
-  const FL = pl([0, 0], [[15, 252], [100, 270], [90, 213.6], [290, 270], [250, 184.574], [70, 218]]);
+  const FL = pl([0, 0], [[15, 252], [100, 270], [90, 213.6], [405, 270], [250, 184.574], [70, 218]]);
   const fx = -X - S1 / 2 - 5 - FL[2][0], fz = 410 - FL[2][1], FLP = FL.map(p => [p[0] + fx, p[1] + fz]);
   // 主屋面（8%，Z 檩条 220，屋面板肋高 39）：供 Flashing-1 对高
-  const RS = .08, cr = Math.cos(Math.atan(RS)), sr = Math.sin(Math.atan(RS)), roof = (x, h) => [x, -RS * Math.abs(x) + h / cr], xw = -2520;
-  const ZP = (() => { const o = [xw, -RS * -xw], t = [-cr, -sr], n = [-sr, cr], q = (a, b) => [o[0] + t[0] * a + n[0] * b, o[1] + t[1] * a + n[1] * b]; return [q(68, 18), q(68, 0), q(0, 0), q(0, 220), q(-68, 220), q(-68, 202)]; })();
+  const RS = .08, cr = Math.cos(Math.atan(RS)), sr = Math.sin(Math.atan(RS)), roof = (x, h) => [x, ZR - RS * Math.abs(x) + h / cr], xw = -2520;
+  const ZP = (() => { const o = [xw, ZR + RS * xw], t = [-cr, -sr], n = [-sr, cr], q = (a, b) => [o[0] + t[0] * a + n[0] * b, o[1] + t[1] * a + n[1] * b]; return [q(68, 18), q(68, 0), q(0, 0), q(0, 220), q(-68, 220), q(-68, 202)]; })();
   const ROOF = [[roof(-2440, 220), roof(-3650, 220)], [roof(-2440, 259), roof(-3650, 259)]];
   const cap = [[-220 / 1, 0]], cL = 220 / c8, CAP = [[-220 - 26 * Math.cos(38 * D), -220 * Math.tan(SL) - 26 * Math.sin(38 * D)], [-220, -220 * Math.tan(SL)], [0, 0], [220, -220 * Math.tan(SL)], [220 + 26 * Math.cos(38 * D), -220 * Math.tan(SL) - 26 * Math.sin(38 * D)]];
   const RC_ = (() => { const h = pl([0, 0], [[97, 214.5], [158, 184.6], [77, 215.6]]); return [...h.slice().reverse(), ...h.slice(1).map(p => [-p[0], p[1]])]; })();
@@ -84,6 +86,6 @@ const Fab = (() => {
   // 排水：落水管贴框架，从第 2 榀起每 5000；溢水口首个距端榀 1250，间距 16000
   const DR = { first: 2500, pitch: 5000, side: 80, of1: 1250, ofp: 16000, ow: 150, oh: 50, inv: 40 };
   const mir = P => P.map(p => [-p[0], p[1]]);
-  return { M, ARC, ND, PL, sOut, PANEL, SL_, LONG, GUT, FLP, FL, CAP, capL: cL, RC: RC_, pvc, shell, plen, mir, top, zTop, Lr, PU, SL, X, Z0, BAY, add, along, dn, upw, ridge, P0, gB, DR, ZP, ROOF, roof, u, D, S1, S2, S3, onShell };
+  return { M, ARC, ND, PL, sOut, PANEL, SL_, LONG, GUT, FLP, FL, CAP, capL: cL, RC: RC_, pvc, shell, plen, mir, top, zTop, Lr, PU, SL, X, Z0, BAY, add, along, dn, upw, ridge, P0, gB, DR, ZP, ROOF, roof, ZR, ZS, HS, HB, u, D, S1, S2, S3, onShell };
 })();
 if (typeof module !== 'undefined') module.exports = Fab;
