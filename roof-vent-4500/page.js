@@ -67,7 +67,7 @@ function init() {
      strip(f(F.FLP), .036, ze, mf, fl); for (let i = 1; i < FR; i += 2) { const V3 = f(F.pvc).map(p => new THREE.Vector3(p[0] / 1e3, p[1] / 1e3, -i * bay + F.DR.side / 1e3)), c = new THREE.CurvePath(); c.add(new THREE.LineCurve3(V3[0], V3[1])); c.add(new THREE.LineCurve3(V3[1], V3[2])); fl.add(new THREE.Mesh(new THREE.TubeGeometry(c, 40, .03, 12), mat(0xc98b5a))); } }
   strip(F.CAP.map(p => [p[0], p[1] + 2852]), zs, ze, mf, fl);
   // 端头：两端都有立柱和横梁；远端封板随围护板显示，近端封板单独开关
-  { const E = F.END, en = grp('end'), me = mat(0x2456c4), sh = ext, one = k => /c$/.test(k) && k !== 'EPc'; for (const [z, d, tg, tf] of [[0, 1, en, en], [z1, -1, sk, fl]]) {
+  { const E = F.END, en = grp('end'), me = mat(0x8b979e, { metalness: .35, roughness: .4 }), sh = ext, one = k => /c$/.test(k) && k !== 'EPc'; for (const [z, d, tg, tf] of [[0, 1, en, en], [z1, -1, sk, fl]]) {
     for (const [k, m] of Object.entries(E.M)) if (!k.startsWith('T2')) for (const P of one(k) ? [m.poly] : [m.poly, F.mir(m.poly)]) { const q = new THREE.Mesh(ext(P, m.w / 1e3), S.m[m.w]); q.position.z = z + (d > 0 ? .0375 - m.w / 1e3 : -.0375); q.userData = { k: k.startsWith('EP') ? 'EP' : k.slice(0, 2), w: m.w }; fr.add(q); S.pick.push(q); }
     const v = [], X_ = []; for (let i = -23; i <= 23; i++) for (const [o, h] of [[-33, 0], [-9.5, 24], [9.5, 24], [33, 0]]) X_.push([i * 190 + o, h]); const W_ = X_.filter(p => Math.abs(p[0]) < 4215);
     for (let i = 1; i < W_.length; i++) { const [a, b] = [W_[i - 1], W_[i]], s = E.span(a[0]), t = E.span(b[0]); if (!s || !t) continue; const p = (x, y, h) => [x / 1e3, y / 1e3, z + d * (38 + h) / 1e3], A = p(a[0], s[0], a[1]), B = p(b[0], t[0], b[1]), C = p(b[0], t[1], b[1]), D_ = p(a[0], s[1], a[1]); v.push(...A, ...B, ...C, ...A, ...C, ...D_); }
