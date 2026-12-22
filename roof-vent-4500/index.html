@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.5 m 气楼加工图 แบบผลิต</title>
+<meta name="claude:search" content="Bilingual Chinese and Thai fabrication drawing of a curved roof ridge ventilator with a 4.5 m throat. Rotate the 3D steel frame with gutter, flashing and wire mesh, switch by button to the dimensioned section, rib bending layout, joint details and sheet metal profiles, and read the cut list. Also a shop drawing, roof monitor or jack roof.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+Thai:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#f1ede6);--dim:light-dark(#5d5750,#aaa299);--panel:light-dark(#fff,#24211e);--line:light-dark(#bdb6ac,#4a443e);--red:light-dark(#c0301a,#ff7a5e);--stage:light-dark(#d9d5ce,#1e1b18);--steel:light-dark(#b9b2a8,#5a534c);--skin:light-dark(#5f8f7a,#7fb39c);--pvc:light-dark(#c98b5a,#b57a4c);--gut:light-dark(#b0501c,#ff9d5c);--fl:light-dark(#0e8a9e,#55cfe0);--mesh:light-dark(#a07800,#e8c04a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk","Noto Sans Thai","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding:0 20px}.th{display:block;color:var(--dim);font-weight:400}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:24px 0 8px}h1 .th{font-size:.6em;line-height:1.4;font-weight:700;margin-top:4px}h2{font-size:26px;line-height:1.2;margin:44px 0 12px}h2 .th{font-size:.75em;line-height:1.4}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--panel)}th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{border-bottom:2px solid var(--ink);font-size:14px}td .th,th .th{font-size:.92em;line-height:1.45}.n{text-align:right;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit}button:focus-visible{outline:3px solid #3f74b5;outline-offset:2px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 6px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header class="w"><h1>4.5 m 喉口气楼加工图<span class="th" lang="th">แบบผลิต ช่องระบายอากาศหลังคา ช่องคอ 4.5 ม.</span></h1>
+<p class="st">榀距 2500 mm，全长统一<span class="th" lang="th">ระยะห่างโครง 2500 มม. เท่ากันตลอดความยาว</span></p>
+<p class="st">所有方管均为镀锌钢管<span class="th" lang="th">ท่อเหลี่ยมทั้งหมดเป็นเหล็กกัลวาไนซ์</span></p>
+<p><a class="dx" href="roof-vent-4500_1-1.dxf" download="宝峰气楼加工图BF monitor detail.dxf">下载 1:1 DXF　ดาวน์โหลด DXF 1:1</a></p></header>
+<style>
+.st{margin:6px 0 10px;font-weight:700;line-height:1.4}.st .th{font-size:.9em}
+.dx{display:inline-block;padding:10px 16px;margin-bottom:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;border-radius:4px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 20px 10px;max-width:1240px;margin:auto}@media(min-width:900px){.tabs{flex-wrap:wrap}}.tabs button{flex:none;min-height:52px;padding:6px 14px;border:1px solid var(--line);background:var(--panel);border-radius:4px;cursor:pointer;text-align:left;line-height:1.3;font-weight:700}.tabs button .th{font-size:13px}.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tabs button[aria-selected=true] .th{color:inherit}
+#box{position:relative;background:var(--stage);border-block:1px solid var(--line)}
+#stage{position:relative;height:min(78vh,780px);min-height:460px;overflow:hidden;touch-action:none}#stage canvas{position:absolute;inset:0;display:block}#lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tag{position:absolute;left:0;top:0;background:var(--panel);border:1px solid var(--line);padding:3px 8px;font-size:13px;line-height:1.35;white-space:nowrap;cursor:pointer;text-align:left;border-radius:3px}.tag .th{font-size:12px;line-height:1.3}.tag b{display:block}.tag.sel{outline:2px solid var(--ink)}
+.dim{position:absolute;left:0;top:0;font-size:13px;font-weight:700;background:var(--ink);color:var(--bg);padding:1px 6px;pointer-events:none;border-radius:2px;white-space:nowrap}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim)}
+.bar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;max-width:1240px;margin:auto}.bar label{display:flex;gap:6px;align-items:center;min-height:44px;line-height:1.3}.bar .th{font-size:13px}.bar button{min-height:44px;min-width:44px;padding:4px 14px;border:1px solid var(--line);background:var(--panel);border-radius:4px;cursor:pointer;line-height:1.3}
+#two{overflow:auto;height:min(78vh,780px);min-height:460px;background:var(--panel);cursor:grab}#two svg{display:block;margin:auto}
+#two text{font:13px "Schibsted Grotesk","Noto Sans Thai","Noto Sans SC",sans-serif;fill:var(--ink)}#two .t2{fill:var(--dim);font-weight:400;font-size:12px}#two text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}#two .b{font-weight:700}#two .rd{fill:var(--red);font-weight:700}#two .dt{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--panel);stroke-width:4px}#two .dl{stroke:var(--dim);stroke-width:1;fill:none}#two .tk{stroke:var(--ink);stroke-width:1.6;fill:none}#two .ld{stroke:var(--ink);stroke-width:.8;fill:none}#two circle{fill-rule:evenodd}
+</style>
+<div class="tabs" role="tablist" id="tabs"></div>
+<section id="box"><div id="stage"><div id="load">正在载入 3D 模型 กำลังโหลดโมเดล 3 มิติ</div><svg id="lead" aria-hidden="true"></svg></div><div id="two" hidden tabindex="0"></div></section>
+<div class="bar" id="b3"><label><input type="checkbox" id="lTag" checked><span>构件标注<span class="th" lang="th">ชื่อชิ้นส่วน</span></span></label><label><input type="checkbox" id="lDim" checked><span>尺寸<span class="th" lang="th">ระยะ</span></span></label><label><input type="checkbox" id="lSkin" checked><span>围护板<span class="th" lang="th">แผ่นมุง</span></span></label><label><input type="checkbox" id="lMesh" checked><span>顶部丝网<span class="th" lang="th">ตะแกรงด้านบน</span></span></label><label><input type="checkbox" id="lFl" checked><span>天沟和收边<span class="th" lang="th">รางน้ำและแฟลชชิ่ง</span></span></label><button data-v="iso">透视<span class="th" lang="th">มุมมอง 3D</span></button><button data-v="front">正立面<span class="th" lang="th">ด้านหน้า</span></button><button data-v="eave">檐口近看<span class="th" lang="th">ชายคาระยะใกล้</span></button></div>
+<div class="bar" id="b2" hidden><button id="zo" aria-label="缩小 ย่อ">－</button><button id="zi" aria-label="放大 ขยาย">＋</button><button id="zf">适合窗口<span class="th" lang="th">พอดีหน้าจอ</span></button><span id="cap"></span></div>
+<main class="w">
+<h2>每榀下料表<span class="th" lang="th">รายการตัดเหล็กต่อ 1 โครง</span></h2>
+<div class="scroll"><table id="tb"><thead><tr><th>编号<span class="th" lang="th">รหัส</span></th><th>构件<span class="th" lang="th">ชิ้นส่วน</span></th><th>镀锌方管 mm<span class="th" lang="th">ท่อเหลี่ยมกัลวาไนซ์ มม.</span></th><th class="n">净长 mm<span class="th" lang="th">ความยาวสุทธิ มม.</span></th><th class="n">根数<span class="th" lang="th">จำนวน</span></th><th class="n">两端斜切<span class="th" lang="th">มุมตัดปลาย</span></th><th class="n">重量 kg<span class="th" lang="th">น้ำหนัก กก.</span></th></tr></thead><tbody></tbody></table></div>
+<p id="sum" style="margin:12px 0 0"></p>
+<h2>杆件定位<span class="th" lang="th">พิกัดตำแหน่งชิ้นส่วน</span></h2>
+<div class="scroll"><table id="tn"><thead><tr><th>编号<span class="th" lang="th">รหัส</span></th><th>构件<span class="th" lang="th">ชิ้นส่วน</span></th><th class="n">端点 1（x, z）mm<span class="th" lang="th">ปลาย 1 (x, z) มม.</span></th><th class="n">端点 2（x, z）mm<span class="th" lang="th">ปลาย 2 (x, z) มม.</span></th></tr></thead><tbody></tbody></table></div>
+<p style="margin:12px 0 0">左半榀坐标，右半对称。x 从气楼中线量，z 从主梁屋脊顶面量，托梁顶面 z = 350。端点是杆件中心线与所焊构件表面的交点。<span class="th" lang="th">พิกัดครึ่งซ้าย อีกครึ่งสมมาตร x วัดจากเส้นศูนย์กลาง z วัดจากสันคานหลัก ปลายคือจุดที่แนวศูนย์กลางชิ้นส่วนตัดกับผิวของชิ้นส่วนที่เชื่อม</span></p>
+<h2>两榀之间的纵向杆<span class="th" lang="th">เหล็กตามแนวยาวระหว่างโครง</span></h2>
+<div class="scroll"><table id="tl"><thead><tr><th>编号<span class="th" lang="th">รหัส</span></th><th>构件<span class="th" lang="th">ชิ้นส่วน</span></th><th>镀锌方管 mm<span class="th" lang="th">ท่อเหลี่ยมกัลวาไนซ์ มม.</span></th><th class="n">净长 mm<span class="th" lang="th">ความยาวสุทธิ มม.</span></th><th class="n">每跨根数<span class="th" lang="th">จำนวนต่อช่วง</span></th><th>位置<span class="th" lang="th">ตำแหน่ง</span></th></tr></thead><tbody></tbody></table></div>
+<h2>节点板和焊缝<span class="th" lang="th">แผ่นเหล็กจุดต่อและรอยเชื่อม</span></h2>
+<div class="scroll"><table><thead><tr><th>编号<span class="th" lang="th">รหัส</span></th><th>规格 mm<span class="th" lang="th">ขนาด มม.</span></th><th class="n">每榀数量<span class="th" lang="th">จำนวนต่อโครง</span></th><th>位置和焊缝<span class="th" lang="th">ตำแหน่งและรอยเชื่อม</span></th></tr></thead><tbody>
+<tr><td><b>PL1</b></td><td>70×150×6</td><td class="n">2</td><td>C1 外侧面，中心 z = 1170；四周角焊 4，K2 焊在板上<span class="th" lang="th">หน้าเสาด้านนอก ศูนย์กลาง z = 1170 เชื่อมรอบ 4 มม. แล้วเชื่อม K2 บนแผ่น</span></td></tr>
+<tr><td><b>PL2</b></td><td>三角 100×100×6<span class="th" lang="th">สามเหลี่ยม 100×100×6</span></td><td class="n">2</td><td>C1 内侧与 T1 底面夹角；两面角焊 4<span class="th" lang="th">มุมระหว่างเสา C1 ด้านในกับใต้ T1 เชื่อมสองหน้า 4 มม.</span></td></tr>
+<tr><td><b>PL3</b></td><td>150×150×10</td><td class="n">2</td><td>C1 底；柱与板角焊 4，板与托梁上翼缘四周角焊 5<span class="th" lang="th">ใต้เสา C1 เสากับแผ่นเชื่อม 4 มม. แผ่นกับปีกบนคานรองรับเชื่อมรอบ 5 มม.</span></td></tr></tbody></table></div>
+<div class="scroll" style="margin-top:12px"><table><thead><tr><th>焊接部位<span class="th" lang="th">จุดเชื่อม</span></th><th>焊缝<span class="th" lang="th">รอยเชื่อม</span></th></tr></thead><tbody>
+<tr><td>C1–R1、T1–C1、K2–PL1</td><td>四周角焊，焊脚 4 mm<span class="th" lang="th">เชื่อมพอกรอบ ขา 4 มม.</span></td></tr>
+<tr><td>R1 脊部对接，G1–H1 对接<span class="th" lang="th">รอยต่อชนสัน R1 และ G1–H1</span></td><td>四周全熔透对接焊<span class="th" lang="th">เชื่อมชนซึมลึกเต็มรอบ</span></td></tr>
+<tr><td>A1、A2 之间；A1–R1 底面<span class="th" lang="th">ระหว่าง A1 กับ A2 และ A1 กับใต้ R1</span></td><td>两侧间断角焊 3 mm，焊 50、间距 200<span class="th" lang="th">เชื่อมเว้นช่วงสองข้าง 3 มม. ยาว 50 ทุก 200</span></td></tr>
+<tr><td>其余所有节点<span class="th" lang="th">จุดต่ออื่นทั้งหมด</span></td><td>四周角焊，焊脚 3 mm<span class="th" lang="th">เชื่อมพอกรอบ ขา 3 มม.</span></td></tr></tbody></table></div>
+<h2>板材和丝网<span class="th" lang="th">แผ่นเมทัลชีทและตะแกรง</span></h2>
+<div class="scroll"><table><thead><tr><th>项目<span class="th" lang="th">รายการ</span></th><th>材料<span class="th" lang="th">วัสดุ</span></th><th class="n">展开宽 mm<span class="th" lang="th">ความกว้างแผ่คลี่ มม.</span></th><th>说明<span class="th" lang="th">หมายเหตุ</span></th></tr></thead><tbody>
+<tr><td><b>天沟</b><span class="th" lang="th">รางน้ำ</span></td><td>彩板 0.5 mm<span class="th" lang="th">เมทัลชีท 0.5 มม.</span></td><td class="n">430</td><td>靠斜梁一侧立边 75，与 □75 斜梁同高；另一侧 135<span class="th" lang="th">ขอบด้านจันทันสูง 75 เท่ากับจันทัน □75 อีกด้านสูง 135</span></td></tr>
+<tr><td><b>落水管</b><span class="th" lang="th">ท่อระบายน้ำฝน</span></td><td>PVC 2″<span class="th" lang="th">ท่อ PVC 2 นิ้ว</span></td><td class="n"></td><td>间距 5000，两侧天沟都设，从第 2 榀起隔榀一根；管中心距框架中心 80<span class="th" lang="th">ระยะ 5000 ทั้งสองข้าง เริ่มโครงที่ 2 เว้นโครงเว้นโครง ศูนย์กลางท่อห่างศูนย์กลางโครง 80</span></td></tr>
+<tr><td><b>溢水口</b><span class="th" lang="th">ช่องน้ำล้น</span></td><td>天沟外侧立边开口 150×50<span class="th" lang="th">เจาะขอบด้านนอกรางน้ำ 150×50</span></td><td class="n"></td><td>间距 16000，首个距端榀 1250；口底距沟底 40，外侧加滴水片<span class="th" lang="th">ระยะ 16000 ช่องแรกห่างโครงริม 1250 ขอบล่างสูงจากท้องราง 40 พร้อมแผ่นหยดน้ำด้านนอก</span></td></tr>
+<tr><td><b>Flashing-1 收边</b><span class="th" lang="th">แฟลชชิ่ง-1</span></td><td>彩板 0.47 mm<span class="th" lang="th">เมทัลชีท 0.47 มม.</span></td><td class="n">815</td><td>按屋面坡度 8%、Z 檩条高 220、屋面板肋高 39 定立边 290。肋高不同时，立边 = 329 − 肋高<span class="th" lang="th">ขอบตั้ง 290 คิดจากความลาด 8% แปตัว Z สูง 220 และลอนหลังคาสูง 39 หากลอนต่างไป ขอบตั้ง = 329 − ความสูงลอน</span></td></tr>
+<tr><td><b>气楼脊盖</b><span class="th" lang="th">ฝาปิดสันช่องระบายอากาศ</span></td><td>彩板 0.40 mm<span class="th" lang="th">เมทัลชีท 0.40 มม.</span></td><td class="n">496</td><td>见详图 2<span class="th" lang="th">ดูแบบขยาย 2</span></td></tr>
+<tr><td><b>厂房屋脊盖板</b><span class="th" lang="th">แฟลชชิ่งครอบสันหลังคาโรงงาน</span></td><td>彩板 0.47 mm<span class="th" lang="th">เมทัลชีท 0.47 มม.</span></td><td class="n">664</td><td>用于没有气楼的屋脊段；彩板端头上折挡水<span class="th" lang="th">ใช้ช่วงสันหลังคาที่ไม่มีช่องระบายอากาศ พับปลายแผ่นขึ้นกันน้ำ</span></td></tr>
+<tr><td><b>内屋面板</b><span class="th" lang="th">แผ่นหลังคาชั้นใน</span></td><td>720 型，0.40 mm<span class="th" lang="th">รุ่น 720 หนา 0.40 มม.</span></td><td class="n"></td><td id="rs"></td></tr>
+<tr><td><b>弧面板</b><span class="th" lang="th">แผ่นโค้ง</span></td><td>PG 760 SB，0.47 mm<span class="th" lang="th">PG 760 SB หนา 0.47 มม.</span></td><td class="n"></td><td>每侧铺设弧长约 6680，下端伸过弧肋端头约 110，有效宽 760，每侧 9 张。肋沿长向，跨距 2500。下料前由厂家按该跨距、净风压不低于 1.3 kN/m² 确认。板缝顺水搭接并打密封胶<span class="th" lang="th">ความยาวโค้งข้างละประมาณ 6680 ปลายล่างยื่นเลยโครงโค้งประมาณ 110 หน้ากว้างใช้งาน 760 ข้างละ 9 แผ่น ลอนตามแนวยาว ช่วงพาด 2500 ก่อนสั่งตัดให้ผู้ผลิตยืนยันตามช่วงพาดนี้ที่แรงลมสุทธิไม่น้อยกว่า 1.3 kN/m² รอยทาบให้ซ้อนตามทางน้ำและยาแนว</span></td></tr>
+<tr><td><b>顶部丝网</b><span class="th" lang="th">ตะแกรงด้านบน</span></td><td>不锈钢 304，1″ 孔，线径 1.2 mm<span class="th" lang="th">สแตนเลส 304 ช่อง 1 นิ้ว ลวดหนา 1.2 มม.</span></td><td class="n"></td><td>顺长向铺三幅：两边 0.9 m 卷，中间 1.2 m 卷，接缝搭接 130，压在两根 E2 上。支撑和丝网都不能上人<span class="th" lang="th">ปูตามแนวยาว 3 แถว สองข้างม้วน 0.9 ม. กลางม้วน 1.2 ม. ทาบ 130 บน E2 ทั้งสองเส้น ห้ามเหยียบคานรับและตะแกรง</span></td></tr></tbody></table></div>
+<h2>加工要求<span class="th" lang="th">ข้อกำหนดการผลิต</span></h2>
+<ol class="rq"><li>所有方管均用镀锌钢管，มอก. 107、STKR400 牌号，进厂提供材质证明。<span class="th" lang="th">ท่อเหลี่ยมทั้งหมดใช้เหล็กกัลวาไนซ์ มอก. 107 ชั้นคุณภาพ STKR400 พร้อมใบรับรองวัสดุ</span></li>
+<li>柱 C1 进厂先量壁厚，低于名义 3.2 mm 的先报设计确认。<span class="th" lang="th">วัดความหนาเสา C1 เมื่อรับของ หากบางกว่า 3.2 มม. ให้แจ้งผู้ออกแบบก่อนใช้</span></li>
+<li>先放 1:1 大样，试拼一榀，确认后再批量下料。<span class="th" lang="th">ขยายแบบ 1:1 และทดลองประกอบ 1 โครงก่อน เมื่อยืนยันแล้วจึงตัดจำนวนมาก</span></li>
+<li>整榀在工厂焊好，纵向杆在两榀之间断开，现场焊接。<span class="th" lang="th">เชื่อมโครงให้เสร็จจากโรงงาน เหล็กตามแนวยาวตัดเป็นช่วงระหว่างโครง แล้วเชื่อมที่หน้างาน</span></li>
+<li>焊条用 E6013 或同级以上，焊脚和节点板按“节点板和焊缝”表。<span class="th" lang="th">ใช้ลวดเชื่อม E6013 หรือดีกว่า ขนาดรอยเชื่อมและแผ่นเหล็กตามตาราง</span></li>
+<li>焊接前磨掉焊口处镀锌层；焊后打磨，焊口和节点板补富锌漆。<span class="th" lang="th">ก่อนเชื่อมให้เจียรสังกะสีบริเวณรอยเชื่อมออก หลังเชื่อมให้เจียรและทาสีรองพื้นสังกะสี (zinc-rich) ที่รอยเชื่อมและแผ่นเหล็ก</span></li>
+<li>主梁、托梁为灰色示意，按主体结构图。<span class="th" lang="th">คานหลักและคานรองรับ (สีเทา) เป็นเพียงภาพประกอบ ให้ยึดตามแบบโครงสร้างหลัก</span></li></ol></main>
+<style>.rq{background:var(--panel);margin:0 0 56px;padding:16px 20px 16px 44px}.rq li{margin-bottom:10px}</style>
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="geo.js"></script><script src="draw.js"></script><script src="page.js"></script>
+</body></html>
