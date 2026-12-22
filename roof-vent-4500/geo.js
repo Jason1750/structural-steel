@@ -97,15 +97,17 @@ const Fab = (() => {
     const a = ARC[3], q = so[so.length - 1], d = [-Math.sin(a.b * D), Math.cos(a.b * D)], zb = x => roof(x, 259)[1] + 20, L = [...so, add(q, d, (-2370 - q[0]) / d[0]), [-2370, zb(2370)], [0, zb(0)]], OUT = [...L, ...L.slice(0, -1).reverse().map(p => [-p[0], p[1]])];
     const span = x => { const z = []; OUT.forEach((p, i) => { const q = OUT[(i + 1) % OUT.length]; if ((p[0] - x) * (q[0] - x) <= 0 && p[0] !== q[0]) z.push(p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0])); }); return z.length ? [Math.min(...z), Math.max(...z)] : null; };
     const SH = [0, 1, 2, 3, 4, 5].map(i => { let lo = 1e9, hi = -1e9; for (let x = i * 760; x <= Math.min(4219, i * 760 + 760); x += 5) { const s = span(x); if (s) { lo = Math.min(lo, s[0]); hi = Math.max(hi, s[1]); } } return Math.ceil((hi - lo) / 10) * 10; });
-    const band = (o1, o2) => { const l = [...shell(o1), ...shell(o2).slice().reverse()]; return l; };
+    // 包边：弧段沿切线延长到转角，与转角收边在 mO–mI 斜接，面宽同为 100
+    const ex = (o, x) => { const p = add(a.c, u(a.b), a.R + o); return add(p, d, (x - p[0]) / d[0]); }, mO = ex(28, -2373), mI = ex(-72, -2273);
+    const trimO = [...shell(28), mO], TR = [...trimO, mI, ...shell(-72).slice().reverse()], CO = [mO, mI, [-2273, zb(2273)], [-2373, zb(2373)]];
     // 节点断面：横轴 y（向外为右），竖轴 z；st 钢管 sk 板 et 包边 rf 泛水 gy 主体 fo 泡沫
     const rc4 = (a, b, c, d) => [[a, b], [c, b], [c, d], [a, d]], rib = (z0, z1) => [['sk', [[38, z0], [38, z1]], 2.4], ['sk', [[62, z0], [62, z1]], 1, 1]];
     const DT = {
       A: [['p50', rc4(-12.5, -50, 37.5, 0)], ['sk', [[-330, 2], [60, 2]], 2.4], ['sk', [[-330, 26], [60, 26]], 1, 1], ['fo', rc4(-20, 3, 55, 26)], ['fo', rc4(39, -62, 62, -22)], ...rib(-330, -10), ['et', [[56, -72], [64, -72], [64, 28], [-86, 28], [-97, 18]], 2.8]],
       C: [['p75', rc4(-37.5, -75, 37.5, 0)], ['sk', [[-330, 2], [33, 2]], 2.4], ['sk', [[-330, 27], [33, 27]], 1, 1], ...rib(-200, 260), ['rf', [[36, 127], [36, 28], [-114, 28], [-125, 17]], 2.8]],
       B: [['gy', rc4(-163, 340, 37, 350)], ['gy', rc4(-67, 110, -59, 340)], ['gy', rc4(-163, 100, 37, 110)], ['pl', rc4(-75, 350, 37.5, 360)], ['p75', rc4(-37.5, 360, 37.5, 620)], ['p50', rc4(-12.5, 375, 37.5, 425)], ['sk', [[42, 72], [44, 46], [150, 46], [165, 85], [185, 85], [200, 46], [430, 46]], 2.4], ...rib(105, 620), ['rf', [[36, 236], [36, 86], [236, 86], [260, 54]], 2.8]],
-      D: [['sk', [[-20, 38], [70, 38], [82, 62], [96, 62], [108, 38], [330, 38]].map(p => [p[0] + 18, p[1]]), 2.4], ['fl', [[0, -200], [0, 36]], 2.4], ['et', [[-3, 4], [-3, 65], [57, 65]], 2.8]] };
-    return { xE, M: M_, OUT, span, SH, band, DT, zb };
+      D: [['sk', [[-20, 38], [70, 38], [82, 62], [96, 62], [108, 38], [330, 38]].map(p => [p[0] + 18, p[1]]), 2.4], ['fl', [[0, -200], [0, 36]], 2.4], ['et', [[-3, 4], [-3, 65], [97, 65]], 2.8]] };
+    return { xE, M: M_, OUT, span, SH, TR, trimO, CO, mO, mI, DT, zb };
   })();
   return { END, M, ARC, ND, PL, sOut, PANEL, SL_, LONG, GUT, FLP, FL, CAP, capL: cL, RC: RC_, pvc, shell, plen, mir, top, zTop, Lr, PU, SL, X, Z0, BAY, add, along, dn, upw, ridge, P0, gB, DR, ZP, ROOF, roof, ZR, ZS, HS, HB, u, D, S1, S2, S3, onShell };
 })();
