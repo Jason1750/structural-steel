@@ -73,7 +73,7 @@ const Draw = (() => {
       // 左侧三道：总高 / 柱和屋脊 / 弧肋节点
       const ZR = F.ZR, lv = [ZR, 350, 935, 1170, 2815, 4130]; for (const z of lv) gd([[-5320, z], [z === 2815 ? 0 : z > 4000 ? -1350 : z > ZR ? -2250 : -3700, z]]);
       g.dim([-5320, ZR], [-5320, 4130], 32, '4092'); vz(lv, -5320, 4);
-      const rv = [ZR, 385, zK, zA, zV, 4130]; vz(rv, -4640, 4); for (const [z, x] of [[385, -2496], [zK, xK], [zA, xA], [zV, xV]]) gd([[-4640, z], [x, z]]);
+      const rv = [ZR, 315, zK, zA, zV, 4130]; vz(rv, -4640, 4); for (const [z, x] of [[315, -2496], [zK, xK], [zA, xA], [zV, xV]]) gd([[-4640, z], [x, z]]);
       g.dim([-2060, F.ZR - 188], [-2060, 350], 2, '500'); g.line([[-2350, F.ZR - 188], [-2040, F.ZR - 188]], 'var(--dim)', .9, 'stroke-dasharray="5 3"');
       // 内部：内斜撑下端、上横杆高度
       vz([935, 1110], -1980, 2); vz([935, 2447], -620, 2); gd([[-2212, 1110], [-1980, 1110]]);
@@ -98,12 +98,12 @@ const Draw = (() => {
     rib: W => {
       const g = sheet([-5450, -450, 6050, 5150], W), so = F.shell(0), si = F.shell(-50);
       g.poly(F.M.G1.poly, COL[50]); g.line([[0, 4550], [0, -200]], 'var(--dim)', 1, 'stroke-dasharray="10 4 2 4"'); g.line([[-5000, 0], [300, 0]], 'var(--dim)', 1, 'stroke-dasharray="10 4 2 4"');
-      F.ARC.forEach((a, i) => { const p = F.add(a.c, F.u(a.a), a.R), q = F.add(a.c, F.u(a.b), a.R), m = F.u((a.a + a.b) / 2); if (i < 3) { const n = F.u(a.b), z = F.add(a.c, n, a.R + 60), y = F.add(a.c, n, a.R - 110); g.line([y, z], 'var(--red)', 1.6); }
+      F.ARC.forEach((a, i) => { const p = F.add(a.c, F.u(a.a), a.R), q = F.add(a.c, F.u(a.b), a.R), m = F.u((a.a + a.b) / 2); if (i < F.ARC.length - 1) { const n = F.u(a.b), z = F.add(a.c, n, a.R + 60), y = F.add(a.c, n, a.R - 110); g.line([y, z], 'var(--red)', 1.6); }
         const mp = F.add(a.c, m, a.R), ins = F.add(a.c, m, a.R - (i === 0 ? 420 : 560)); g.line([ins, mp], 'var(--dim)', 1); g.text(ins, `R${a.R}　${(a.b - a.a).toFixed(1)}°　弧长 ${r0(a.R * (a.b - a.a) * F.D)}`, i ? 'start' : 'middle', 0, i === 0 ? 16 : 4, 'dt'); });
       for (const [k, l] of [['B1', 'B1'], ['V1', 'V1'], ['A', 'A1/A2 接触线'], ['K2', 'K2'], ['K3', 'K3']]) { const p = F.ND[k][1], a = F.ARC.find(a => { const t = (Math.atan2(p[1] - a.c[1], p[0] - a.c[0]) / F.D + 360) % 360; return t >= a.a && t <= a.b && Math.abs(Math.hypot(p[0] - a.c[0], p[1] - a.c[1]) - a.R + 50) < 1; }), u = [(a.c[0] - p[0]) / Math.hypot(a.c[0] - p[0], a.c[1] - p[1]), (a.c[1] - p[1]) / Math.hypot(a.c[0] - p[0], a.c[1] - p[1])];
         g.line([F.add(p, u, -50), F.add(p, u, 60)], 'var(--ink)', 2); g.text(F.add(p, u, 90), `${l}　${r0(F.sOut(p))}`, 'start', 4, k === 'B1' || k === 'V1' ? 14 : 4, 'b'); }
-      const N = ['P0', 'P1', 'P2', 'P3', 'P4'], pts = [...F.ARC.map(a => F.add(a.c, F.u(a.a), a.R)), F.add(F.ARC[3].c, F.u(F.ARC[3].b), F.ARC[3].R)];
-      const off = [[20, -34], [-22, -34], [-40, 6], [-40, 14], [-46, 26]];
+      const aE = F.ARC[F.ARC.length - 1], N = ['P0', 'P1', 'P2', 'P3'], pts = [...F.ARC.map(a => F.add(a.c, F.u(a.a), a.R)), F.add(aE.c, F.u(aE.b), aE.R)];
+      const off = [[20, -34], [-22, -34], [-40, 6], [-46, 26]];
       pts.forEach((p, i) => { g.raw(`<circle cx="${g.X(p[0])}" cy="${g.Y(p[1])}" r="4" fill="var(--red)"/>`); g.text(p, `${N[i]} (${r0(p[0])}, ${r0(p[1])})`, i === 0 ? 'start' : 'end', off[i][0], off[i][1], 'b'); });
       g.dim([-1350, 4130], [0, 4130], 60, '1350'); g.dim([-4220, 4130], [-1350, 4130], 60, '2870'); g.text([0, 0], '(0, 0)', 'start', 8, -8, 'b'); g.text([0, 0], '气楼中线 × 托梁顶面以下 350', 'end', -10, 18); g.text([0, 0], 'เส้นศูนย์กลาง × ต่ำกว่าหลังคานรองรับ 350', 'end', -10, 34, 't2');
       return g.out();
@@ -140,11 +140,11 @@ const Draw = (() => {
     },
     d5: W => {
       const g = sheet([-3000, -330, 1400, 910], W), f = -2368; body(g); const R = F.roof;
-      g.dim([f, 360], [f, 110], -46, '250'); g.dim([-2388, 349], [f, 349], -16, '20');
+      g.dim([f, 360], [f, 110], -46, '250'); g.dim([-2388, F.PANEL[F.PANEL.length - 1][1]], [f, F.PANEL[F.PANEL.length - 1][1]], -16, '20');
       const w = F.ZP[2], t = F.ZP[3]; g.dim(w, t, 30, '220');
       g.dim([-2130, F.ZR - 188], [-2130, 350], -14, '500'); g.line([[-2350, F.ZR - 188], [-2100, F.ZR - 188]], 'var(--ink)', 1, 'stroke-dasharray="6 4"'); g.line([[-2700, R(-2700, 0)[1]], [-2000, R(-2000, 0)[1]]], 'var(--ink)', 1.6);
       g.call([-2440 - 160, R(-2600, 259)[1]], -40, -70, '主屋面板，按肋高 39 计', 'แผ่นหลังคาหลัก คิดลอนสูง 39', '坡度 8% ความลาด 8%', 'end'); g.call([f, 190], 26, -92, 'Flashing-1', 'แฟลชชิ่ง-1', '0.47 mm', 'start');
-      g.call([-2440, 366], -130, 70, '弧面板下端伸过弧肋端头', 'ปลายแผ่นโค้งยื่นเลยปลายโครงโค้ง', '与 Flashing 留 20 排水缝 เว้นร่อง 20', 'end'); g.call([w[0], (w[1] + t[1]) / 2], -60, 50, 'Z 檩条 220', 'แปตัว Z 220', '', 'end'); g.call([-2170, 344], 110, 44, 'TCTZ 顶板 200×200×12', 'แผ่นบน TCTZ 200×200×12', '托梁顶面与顶板平 หลังคานเสมอแผ่นบน', 'start'); g.call([-2190, -40], 130, 6, '托座 TCTZ，t = 8', 'แท่นรับ TCTZ หนา 8', '500 从低侧量 วัดจากด้านต่ำ', 'start');
+      g.call([-2440, 297], -130, 40, '弧面板下端伸过弧肋端头', 'ปลายแผ่นโค้งยื่นเลยปลายโครงโค้ง', '与 Flashing 留 20 排水缝 เว้นร่อง 20', 'end'); g.call([w[0], (w[1] + t[1]) / 2], -60, 50, 'Z 檩条 220', 'แปตัว Z 220', '', 'end'); g.call([-2170, 344], 110, 44, 'TCTZ 顶板 200×200×12', 'แผ่นบน TCTZ 200×200×12', '托梁顶面与顶板平 หลังคานเสมอแผ่นบน', 'start'); g.call([-2190, -40], 130, 6, '托座 TCTZ，t = 8', 'แท่นรับ TCTZ หนา 8', '500 从低侧量 วัดจากด้านต่ำ', 'start');
       g.text([-2900, -290], '主梁 H450×200×6×10，坡度 8%', 'start', 0, 0, 'b'); g.text([-2900, -290], 'คานหลัก ความลาด 8%', 'start', 0, 16, 't2');
       return g.out();
     },

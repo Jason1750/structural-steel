@@ -7,19 +7,18 @@ const Fab = (() => {
   const Z0 = 350, X = 2250, S1 = 75, S2 = 50, S3 = 40, BAY = 2500;
   // 主体：托座 TCTZ 低侧边（x=2350）自主梁顶到顶板面 500，托梁顶面与顶板平，气楼柱直接落在上面；主梁 H450×200×6×10，坡 8%
   const HS = 500, ZR = Z0 - HS + .08 * (X + 100);
-  // ---- 弧肋外缘：四段相切圆弧（t 为自圆心起算的角度，逆时针，度）
+  // ---- 弧肋外缘：三段相切圆弧（t 为自圆心起算的角度，逆时针，度）
   const A = { c: [-2800, 2458], R: 1420 }, u = t => [Math.cos(t * D), Math.sin(t * D)];
-  const t0 = 107.0, t1 = 206, t2 = 221, RU = 7300, RB = 3375, RC = 2400;
-  const U = { c: add(A.c, u(t0), -(RU - A.R)), R: RU }, B = { c: add(A.c, u(t1), -(RB - A.R)), R: RB }, C = { c: add(B.c, u(t2), RB - RC), R: RC };
-  // 顶端：外缘通过 x=-1350；下端：外缘 z=385
-  const tTop = Math.acos((-1350 - U.c[0]) / RU) / D, tEnd = 360 - Math.acos(0) / D * 0 - (Math.asin(-(385 - C.c[1]) / RC) / D) * 1 > 270 ? 0 : 0;
-  const tE = 180 + Math.asin((C.c[1] - 385) / RC) / D;
-  const ARC = [{ n: 'U', ...U, a: tTop, b: t0 }, { n: 'A', ...A, a: t0, b: t1 }, { n: 'B', ...B, a: t1, b: t2 }, { n: 'C', ...C, a: t2, b: tE }];
+  const t0 = 107.0, t1 = 190, RU = 7300, RB = 2410, zE = 315;
+  const U = { c: add(A.c, u(t0), -(RU - A.R)), R: RU }, B = { c: add(A.c, u(t1), -(RB - A.R)), R: RB };
+  // 顶端：外缘通过 x=-1350；下端：外缘 z=zE
+  const tTop = Math.acos((-1350 - U.c[0]) / RU) / D, tE = 180 + Math.asin((B.c[1] - zE) / RB) / D;
+  const ARC = [{ n: 'U', ...U, a: tTop, b: t0 }, { n: 'A', ...A, a: t0, b: t1 }, { n: 'B', ...B, a: t1, b: tE }], aE = ARC[ARC.length - 1];
   const zTop = U.c[1] + RU * Math.sin(tTop * D);
   const shell = off => { const P = []; for (const a of ARC) { const n = Math.max(4, Math.ceil((a.b - a.a) / 2)); for (let i = P.length ? 1 : 0; i <= n; i++) { const t = a.a + (a.b - a.a) * i / n; P.push(add(a.c, u(t), a.R + off)); } } return P; };
   // 弧面板 PG 760 SB：波距 190，波高 24，底宽 66，顶宽 19；肋沿气楼长向
-  const SL_ = ARC.reduce((s, a) => s + a.R * (a.b - a.a) * D, 0), atS = (s, h) => { for (const a of ARC) { const l = a.R * (a.b - a.a) * D; if (s <= l + 1e-6 || a === ARC[3]) return add(a.c, u(a.a + s / a.R / D), a.R + h); s -= l; } };
-  const PANEL = (() => { const P = [], flat = (a, b) => { const n = Math.max(1, Math.ceil((b - a) / 45)); for (let i = 0; i <= n; i++) P.push(atS(a + (b - a) * i / n, 2)); }; let p = 0; for (let c = 60; c + 33 < SL_; c += 190) { flat(p, c - 33); P.push(atS(c - 9.5, 26), atS(c + 9.5, 26)); p = c + 33; } flat(p, SL_); { const a = ARC[3], q = add(a.c, u(a.b), a.R + 2), d = [-Math.sin(a.b * D), Math.cos(a.b * D)]; P.push(add(q, d, (-2388 - q[0]) / d[0])); } return P; })();
+  const SL_ = ARC.reduce((s, a) => s + a.R * (a.b - a.a) * D, 0), atS = (s, h) => { for (const a of ARC) { const l = a.R * (a.b - a.a) * D; if (s <= l + 1e-6 || a === aE) return add(a.c, u(a.a + s / a.R / D), a.R + h); s -= l; } };
+  const PANEL = (() => { const P = [], flat = (a, b) => { const n = Math.max(1, Math.ceil((b - a) / 45)); for (let i = 0; i <= n; i++) P.push(atS(a + (b - a) * i / n, 2)); }; let p = 0; for (let c = 60; c + 33 < SL_; c += 190) { flat(p, c - 33); P.push(atS(c - 9.5, 26), atS(c + 9.5, 26)); p = c + 33; } flat(p, SL_); { const a = aE, q = add(a.c, u(a.b), a.R + 2), d = [-Math.sin(a.b * D), Math.cos(a.b * D)]; P.push(add(q, d, (-2388 - q[0]) / d[0])); } return P; })();
   // ---- 与目标面求交
   const onLine = (p, d, L) => { const k = cross(sub(L[0], p), L[1]) / cross(d, L[1]); return add(p, d, k); };
   const onShell = (p, d, off) => { let best = null; for (const a of ARC) { const R = a.R + off, f = sub(p, a.c), b = f[0] * d[0] + f[1] * d[1], q = b * b - (f[0] ** 2 + f[1] ** 2 - R * R); if (q < 0) continue; for (const k of [-b - Math.sqrt(q), -b + Math.sqrt(q)]) { const x = add(p, d, k), t = (Math.atan2(x[1] - a.c[1], x[0] - a.c[0]) / D + 360) % 360; if (k > 1 && t >= a.a - .3 && t <= a.b + .3 && (best === null || k < best[0])) best = [k, x]; } } return best && best[1]; };
@@ -52,7 +51,7 @@ const Fab = (() => {
   const kd = unit(sub(M.K1.Q, M.K1.P)), kn = [kd[1], -kd[0]], kf = add(M.K1.P, kn, S2 / 2);
   M.T2 = bar([-1100, 2447], [1100, 2447], S2, [kf, kd], [[-kf[0], kf[1]], [-kd[0], kd[1]]]);
   M.K2 = bar([-X, 1179.8], [-3390, 882.4], S2, col(-X - S1 / 2 - 6), { shell: -S2 });
-  { const q = unit(sub([-3390, 882.4], [-X, 1179.8])), n = [q[1], -q[0]], o = n[1] < 0 ? n : [-n[0], -n[1]], m = add([-X, 1179.8], q, 640), f = add(m, o, S2 / 2); M.K3 = bar(m, [-2575, 440], S3, [f, q], { shell: -S2 }); }
+  { const q = unit(sub([-3390, 882.4], [-X, 1179.8])), n = [q[1], -q[0]], o = n[1] < 0 ? n : [-n[0], -n[1]], m = add([-X, 1179.8], q, 640), f = add(m, o, S2 / 2); M.K3 = bar(m, [-2575, 370], S3, [f, q], { shell: -S2 }); }
   { const a = add(P0, upw, 700), n = [c8, s8], f = add(a, n, S2 / 2); M.B1 = bar(a, [-2240.7, 4000], S3, [f, upw], { shell: -S2 }); }
   M.H1 = bar([-1350, zTop - 25], [1350, zTop - 25], S2, null, null);
   const so = shell(0), si = shell(-S2);
@@ -82,7 +81,7 @@ const Fab = (() => {
   const cap = [[-220 / 1, 0]], cL = 220 / c8, CAP = [[-220 - 26 * Math.cos(38 * D), -220 * Math.tan(SL) - 26 * Math.sin(38 * D)], [-220, -220 * Math.tan(SL)], [0, 0], [220, -220 * Math.tan(SL)], [220 + 26 * Math.cos(38 * D), -220 * Math.tan(SL) - 26 * Math.sin(38 * D)]];
   const RC_ = (() => { const h = pl([0, 0], [[97, 214.5], [158, 184.6], [77, 215.6]]); return [...h.slice().reverse(), ...h.slice(1).map(p => [-p[0], p[1]])]; })();
   const plen = P => P.slice(1).reduce((s, p, i) => s + len(sub(p, P[i])), 0);
-  const pvc = [add(add(gB, [c8, s8], 80), dn, 0), null]; pvc[1] = add(pvc[0], unit([0.139, -0.99]), 1900); pvc.push(add(pvc[1], [-.707, -.707], 170));
+  const pvc = [add(add(gB, [c8, s8], 80), dn, 0), null]; pvc[1] = add(pvc[0], unit([0.139, -0.99]), 1970); pvc.push(add(pvc[1], [-.707, -.707], 170));
   // 排水：落水管贴框架，从第 2 榀起每 5000；每根落水管处设一道溢水溜槽，与管同轴
   const DR = { first: 2000, pitch: 5000, side: 80, ow: 100, oh: 50, inv: 40, L: 1000, lip: 15, seat: [400, 900] };
   // 溢水溜槽：自天沟外侧立边沿挑臂挑出，槽底高出挑臂顶 40，水从槽口落到下方弧面板内面；托件 L40×40×3 立在 A1 顶面
@@ -96,7 +95,7 @@ const Fab = (() => {
     M_.W2a = bar([-3500, 1700], [-X, 1700], S2, { shell: -S2 }, col(-X - S1 / 2)); M_.W2b = bar([-f, 1700], [-1750, 1700], S2, null, [kb, kd]); M_.W2d = bar([-1700, 1700], [-e, 1700], S2, [kf, kd], null); M_.W2c = bar([-e + S1, 1700], [e - S1, 1700], S2);
     M_.W3a = bar([-3500, 2950], [-3100, 2950], S2, { shell: -S2 }, vl); M_.W3b = bar([-2900, 2950], [-e, 2950], S2, vr, null); M_.W3c = bar([-e + S1, 2950], [e - S1, 2950], S2);
     M_.T2a = bar([-1100, 2447], [-e, 2447], S2, [kf, kd], null); M_.T2c = bar([-e + S1, 2447], [e - S1, 2447], S2);
-    const a = ARC[3], q = so[so.length - 1], d = [-Math.sin(a.b * D), Math.cos(a.b * D)], zb = x => roof(x, 259)[1] + 20, L = [...so, add(q, d, (-2370 - q[0]) / d[0]), [-2370, zb(2370)], [0, zb(0)]], OUT = [...L, ...L.slice(0, -1).reverse().map(p => [-p[0], p[1]])];
+    const a = aE, q = so[so.length - 1], d = [-Math.sin(a.b * D), Math.cos(a.b * D)], zb = x => roof(x, 259)[1] + 20, L = [...so, add(q, d, (-2370 - q[0]) / d[0]), [-2370, zb(2370)], [0, zb(0)]], OUT = [...L, ...L.slice(0, -1).reverse().map(p => [-p[0], p[1]])];
     const span = x => { const z = []; OUT.forEach((p, i) => { const q = OUT[(i + 1) % OUT.length]; if ((p[0] - x) * (q[0] - x) <= 0 && p[0] !== q[0]) z.push(p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0])); }); return z.length ? [Math.min(...z), Math.max(...z)] : null; };
     const SH = [0, 1, 2, 3, 4, 5].map(i => { let lo = 1e9, hi = -1e9; for (let x = i * 760; x <= Math.min(4219, i * 760 + 760); x += 5) { const s = span(x); if (s) { lo = Math.min(lo, s[0]); hi = Math.max(hi, s[1]); } } return Math.ceil((hi - lo) / 10) * 10; });
     // 包边：弧段沿切线延长到转角，与转角收边在 mO–mI 斜接，面宽同为 100
