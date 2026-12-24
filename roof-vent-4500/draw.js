@@ -40,6 +40,8 @@ const Draw = (() => {
     for (const P of both([[0, 2815 + 3], [e[0], e[1] + 3], [e[0] + F.upw[0] * up, e[1] + 3 + F.upw[1] * up], [0, 2815 + 3 + up]])) g.poly(P, 'var(--skin)', 'none');
     // PVC
     for (const P of both(F.pvc)) g.line(P, 'var(--pvc)', Math.max(3, 60 * g.k), 'stroke-linejoin="round" opacity=".75"');
+    // 溢水溜槽（贴框架一侧，在框架之前）
+    for (const P of both(F.OV.side)) g.poly(P, 'var(--gut)', 'var(--gut)', 1, 'fill-opacity=".45"');
     // 构件
     for (const [k, m] of Object.entries(F.M)) for (const P of (['T1', 'T2', 'H1'].includes(k) ? [m.poly] : both(m.poly))) g.poly(P, COL[m.w]);
     for (const P0 of Object.values(F.PL)) for (const P of both(P0)) g.poly(P, 'var(--ink)', 'var(--ink)', .6);
@@ -59,6 +61,7 @@ const Draw = (() => {
       const N = F.ND, n = v => r0(v), xV = n(N.V1[1][0]), xB = n(N.B1[1][0]), zV = n(N.V1[1][1]), zA = n(N.A[1][1]), zK = n(N.K2[1][1]), xA = n(N.A[1][0]), xK = n(N.K2[1][0]);
       const hx = (P, z, off) => P.slice(1).forEach((b, i) => g.dim([P[i], z], [b, z], off, String(Math.abs(b - P[i])))), vz = (P, x, off) => P.slice(1).forEach((b, i) => g.dim([x, P[i]], [x, b], off, String(b - P[i])));
       const gd = P => g.line(P, 'var(--line)', .9, 'stroke-dasharray="8 3 2 3"');
+      g.text([-3620, 2840], '溢水溜槽', 'middle', 0, 0, 'b'); g.text([-3620, 2840], 'รางน้ำล้น', 'middle', 0, 15, 't2');
       // 顶部三道：总宽 / 弧段与开口 / 节点
       g.dim([-4220, zt], [4220, zt], 106, '8440'); hx([-4220, -1350, 1350, 4220], zt, 78);
       hx([-4220, xV, xB, -1350, -500, 0], zt, 44); hx([0, -xV, 4220], zt, 44);
@@ -112,7 +115,7 @@ const Draw = (() => {
       g.call(F.add(G[2], u, 60), -14, -262, '彩板天沟 0.5 mm', 'รางน้ำเมทัลชีท 0.5 มม.', '展开宽 ความกว้างแผ่คลี่ 430', 'start');
       g.call(F.add(F.ridge, F.along, F.Lr - 60), 20, -110, '内屋面 720 型 0.40 mm', 'หลังคาชั้นใน รุ่น 720 หนา 0.40 มม.', '', 'start');
       g.call(F.add(F.add(F.ridge, F.along, F.Lr - 34), F.dn, 25), 60, 118, 'P1 檩条', 'P1 แป', '□50×50×2.3', 'start');
-      g.call(F.add(F.pvc[0], [.139, -.99], 200), -40, 30, 'PVC 2″，间距 5000', 'ท่อ PVC 2″ ระยะ 5000', '贴框架，中心偏 80 ชิดโครง เยื้อง 80', 'end'); g.call([-3150, 2235], -10, 60, 'A1、A2 挑臂', 'แขนยื่น', '2×□50×50×2.3', 'end'); g.call([-2965, 2560], -40, -10, 'V1 上立撑', 'ค้ำตั้งบน', '□50×50×2.3', 'end'); g.call(F.add(F.add(F.ridge, F.along, 2560), F.dn, 45), 70, 22, 'R1 斜梁', 'จันทัน', '□75×75×3.2', 'start');
+      g.call(F.add(F.pvc[0], [.139, -.99], 200), -40, 30, 'PVC 2″，间距 5000', 'ท่อ PVC 2″ ระยะ 5000', '贴框架，中心偏 80 ชิดโครง เยื้อง 80', 'end'); g.call([-3150, 2235], -10, 60, 'A1、A2 挑臂', 'แขนยื่น', '2×□50×50×2.3', 'end'); g.call(F.OV.q(230, 70), -20, -110, '溢水溜槽 0.5 mm', 'รางน้ำล้น 0.5 มม.', '见「溢水溜槽」 ดูแบบรางน้ำล้น', 'end'); g.call([-2965, 2560], -40, -10, 'V1 上立撑', 'ค้ำตั้งบน', '□50×50×2.3', 'end'); g.call(F.add(F.add(F.ridge, F.along, 2560), F.dn, 45), 70, 22, 'R1 斜梁', 'จันทัน', '□75×75×3.2', 'start');
       return g.out();
     },
     d3: W => {
@@ -208,22 +211,37 @@ const Draw = (() => {
       for (let i = 0; i < n; i++) { g.line([[i * 2500, y0 - 300], [i * 2500, y0 + h + 260]], COL[50], 3); g.text([i * 2500, y0 + h + 260], '第' + (i + 1) + '榀', 'middle', 0, -6, 'b'); }
       for (let i = 0; i < 4; i++) { const x = px(i) - D.side * 1.6; g.poly([[x - 70, y0], [x + 10, y0], [x + 10, y0 - 1250], [x - 70, y0 - 1250]], 'var(--pvc)'); if (i < 3) g.dim([px(i), y0 - 1250], [px(i + 1), y0 - 1250], -26, '5000'); }
       g.dim([0, y0 - 1250], [2500, y0 - 1250], -26, '2500');
-      for (const x of [D.of1, D.of1 + D.ofp]) g.poly([[x - 110, y0 + 190], [x + 110, y0 + 190], [x + 110, y0 + 420], [x - 110, y0 + 420]], 'var(--mesh)');
+      for (let i = 0; i < 4; i++) { const x = px(i) - D.side * 1.6 - 30; g.poly([[x - 90, y0 + 190], [x + 90, y0 + 190], [x + 90, y0 + 420], [x - 90, y0 + 420]], 'var(--gut)'); }
       for (let i = 0; i < 7; i++) g.dim([i * 2500, y0 + h + 260], [i * 2500 + 2500, y0 + h + 260], 26, '2500');
-      g.dim([0, y0 + h + 260], [D.of1, y0 + h + 260], 58, '1250'); g.dim([D.of1, y0 + h + 260], [D.of1 + D.ofp, y0 + h + 260], 58, '16000');
-      g.call([D.of1 + 110, y0 + 300], 40, 4, '溢水口', 'ช่องน้ำล้น', '', 'start'); g.call([px(0) - 160, y0 - 700], 34, 8, '落水管 PVC 2″', 'ท่อระบาย PVC 2″', '', 'start');
-      // 放大图 A：溢水口外立面；B：落水管与框架
-      const T = (o, s) => p => [o[0] + p[0] * s, o[1] + p[1] * s], a = T([1300, 2300], 15), b = T([12300, 2900], 15), R = (t, x0, z0, x1, z1) => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].map(t);
-      g.poly(R(a, 0, 0, 400, 135), 'var(--gut)', 'var(--ink)', 1, 'fill-opacity=".35"').poly(R(a, 125, D.inv, 275, D.inv + D.oh), 'var(--panel)', 'var(--ink)', 2);
-      g.line([a([0, 75]), a([400, 75])], 'var(--red)', 1.4, 'stroke-dasharray="7 4"');
-      g.dim(a([0, 0]), a([0, 135]), -26, '135'); g.dim(a([125, 0]), a([275, 0]), -26, '150'); g.dim(a([300, 0]), a([300, 40]), 0.01, '40'); g.dim(a([300, 40]), a([300, 90]), 0.01, '50');
-      g.text(a([400, 75]), '内侧立边顶 75', 'start', 8, -4, 'rd'); g.text(a([400, 75]), 'ขอบด้านในสูง 75', 'start', 8, 13, 't2');
-      g.text(a([200, -42]), 'A  溢水口，开在天沟外侧立边', 'middle', 0, 14, 'b'); g.text(a([200, -42]), 'ช่องน้ำล้น เจาะที่ขอบด้านนอกของรางน้ำ', 'middle', 0, 31, 't2');
-      g.poly(R(b, -200, 0, 200, 135), 'var(--gut)', 'var(--ink)', 1, 'fill-opacity=".35"'); g.poly(R(b, -D.side - 30, -190, -D.side + 30, 0), 'var(--pvc)');
+      g.call([px(0) - 250, y0 + 300], -40, 4, '溢水溜槽', 'รางน้ำล้น', '', 'end'); g.call([px(0) - 160, y0 - 700], 34, 8, '落水管 PVC 2″', 'ท่อระบาย PVC 2″', '', 'start');
+      // 放大图：天沟外侧立面，溜槽开口、落水管与框架
+      const T = (o, s) => p => [o[0] + p[0] * s, o[1] + p[1] * s], b = T([8750, 2900], 15), R = (t, x0, z0, x1, z1) => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].map(t), s = -D.side;
+      g.poly(R(b, -260, 0, 200, 135), 'var(--gut)', 'var(--ink)', 1, 'fill-opacity=".35"'); g.poly(R(b, s - 30, -190, s + 30, 0), 'var(--pvc)');
       for (const z of [-50, -100]) g.poly(R(b, -25, z, 25, z + 50), COL[50]); g.poly(R(b, -25, 0, 25, 170), COL[50]);
-      g.line([b([0, 190]), b([0, -200])], 'var(--dim)', 1, 'stroke-dasharray="10 4 2 4"').line([b([-D.side, 20]), b([-D.side, -200])], 'var(--dim)', 1, 'stroke-dasharray="10 4 2 4"');
-      g.dim(b([-D.side, -190]), b([0, -190]), -18, '80'); g.call(b([25, -60]), 30, 6, 'A1、A2 挑臂', 'แขนยื่น', '', 'start'); g.call(b([25, 155]), 30, -4, 'V1 上立撑', 'ค้ำตั้งบน', '', 'start'); g.call(b([-D.side - 30, -120]), -30, 0, 'PVC 2″ 外径 60', 'ท่อ PVC 2″ OD 60', '天沟底开孔 φ60 เจาะรู φ60', 'end');
-      g.text(b([0, -42]), 'B  落水管贴框架一侧', 'middle', 0, 162 * 15 * g.k + 14 + 24, 'b'); g.text(b([0, -42]), 'ท่อระบายชิดข้างโครง', 'middle', 0, 162 * 15 * g.k + 31 + 24, 't2');
+      g.poly(R(b, s - 50, D.inv, s + 50, D.inv + D.oh), 'var(--panel)', 'var(--ink)', 2);
+      g.line([b([-260, 75]), b([200, 75])], 'var(--red)', 1.4, 'stroke-dasharray="7 4"');
+      g.line([b([0, 190]), b([0, -200])], 'var(--dim)', 1, 'stroke-dasharray="10 4 2 4"').line([b([s, 150]), b([s, -200])], 'var(--dim)', 1, 'stroke-dasharray="10 4 2 4"');
+      g.dim(b([s, -190]), b([0, -190]), -18, '80'); g.dim(b([s - 50, 135]), b([s + 50, 135]), 22, '100'); g.dim(b([-260, 0]), b([-260, 135]), 26, '135'); g.dim(b([-200, 0]), b([-200, 40]), .01, '40'); g.dim(b([-200, 40]), b([-200, 90]), .01, '50');
+      g.text(b([200, 75]), '内侧立边顶 75', 'start', 10, -4, 'rd'); g.text(b([200, 75]), 'ขอบด้านในสูง 75', 'start', 10, 13, 't2');
+      g.call(b([25, -60]), 30, 6, 'A1、A2 挑臂', 'แขนยื่น', '', 'start'); g.call(b([25, 155]), 30, -4, 'V1 上立撑', 'ค้ำตั้งบน', '', 'start'); g.call(b([s - 30, -120]), -30, 0, 'PVC 2″ 外径 60', 'ท่อ PVC 2″ OD 60', '天沟底开孔 φ60 เจาะรู φ60', 'end'); g.call(b([s - 30, 55]), -150, 40, '溢水溜槽开口 100×50', 'ช่องต่อรางน้ำล้น 100×50', '与落水管同轴 ตรงศูนย์กลางท่อ', 'end');
+      g.text(b([0, -42]), '天沟外侧立面：溜槽开口在落水管正上方', 'middle', 0, 162 * 15 * g.k + 38, 'b'); g.text(b([0, -42]), 'ด้านนอกรางน้ำ ช่องน้ำล้นอยู่เหนือท่อระบาย', 'middle', 0, 162 * 15 * g.k + 55, 't2');
+      return g.out();
+    },
+    ov: W => {
+      const g = sheet([-4480, 1480, 2260, 1290], W), O = F.OV, D = F.DR, q = O.q, ink = 'var(--ink)', cl = P => P.filter(p => p[1] > 1900 && p[1] < 2740);
+      g.poly([...cl(F.shell(0)), ...cl(F.shell(-50)).reverse()], COL[50]); g.line(cl(F.PANEL), 'var(--skin)', 3);
+      g.line([F.pvc[0], F.add(F.pvc[0], [.139, -.99], 330)], 'var(--pvc)', 60 * g.k, 'opacity=".75"');
+      for (const k of ['A1', 'A2', 'V1']) g.poly(k === 'V1' ? [F.M.V1.poly[0], F.add(F.M.V1.poly[0], F.upw, 330), F.add(F.M.V1.poly[3], F.upw, 330), F.M.V1.poly[3]] : F.M[k].poly, COL[50], ink, .8, 'opacity=".55"');
+      for (const P of O.seat) g.poly(P, ink, ink, .6);
+      g.poly(O.side, 'var(--gut)', 'var(--gut)', 1.2, 'fill-opacity=".45"').line(O.floor, 'var(--gut)', 3).line(F.GUT, 'var(--gut)', 3);
+      const L = D.L; g.dim(q(L, 90), q(0, 90), 62, '1290'); g.dim(q(L, 90), q(1000, 90), 30, '290'); g.dim(q(1000, 90), q(500, 90), 30, '500'); g.dim(q(500, 90), q(0, 90), 30, '500');
+      g.dim(q(-190, 0), q(-190, 40), .01, '40'); g.line([q(0, 40), q(-215, 40)], 'var(--dim)', .8, 'stroke-dasharray="5 3"'); g.dim(q(760, 40), q(760, 90), .01, '50');
+      g.call(q(L - 6, 40), 44, 118, '槽口距弧面板 10，端头下折 15', 'ปลายรางห่างแผ่นโค้ง 10 พับลง 15', '水落在弧面板内面，顺板流到底部 20 排水缝', 'start');
+      g.call(F.onShell(q(400, 350), F.along, 2), 60, -16, '弧面板 760 SB', 'แผ่นโค้ง 760 SB', '', 'start'); g.call(q(720, 65), 20, -158, '溢水溜槽，彩板 0.5，同天沟', 'รางน้ำล้น เมทัลชีท 0.5 เหมือนรางน้ำ', '', 'start');
+      g.call(q(500, 20), -30, 96, '托件 L40×40×3×155 镀锌', 'ฉากรับ L40×40×3×155 กัลวาไนซ์', '每道 2 件，焊在 A1 顶面 2 ชิ้นต่อราง', 'start'); g.call(q(-100, 0), 60, 40, '天沟 0.5 mm', 'รางน้ำ 0.5 มม.', '', 'start'); g.call(F.add(F.pvc[0], [.139, -.99], 260), 40, 16, '落水管 PVC 2″', 'ท่อระบาย PVC 2″', '', 'start');
+      const S = 2.4, o = [-3330, 1830], t = p => [o[0] + p[0] * S, o[1] + p[1] * S], e = O.sec.map(t);
+      g.line(e, 'var(--gut)', 3.4); g.dim(e[1], e[2], 30, '50'); g.dim(e[2], e[3], -28, '100'); g.dim(e[3], e[4], 30, '50'); g.dim(e[0], e[1], 16, '10'); g.dim(e[4], e[5], 16, '10');
+      g.text(t([50, -50]), '溜槽断面，展开宽 220', 'middle', 0, 58, 'b'); g.text(t([50, -50]), 'หน้าตัดรางน้ำล้น กว้างแผ่คลี่ 220', 'middle', 0, 75, 't2');
       return g.out();
     },
     fl: W => prof(F.FL, W, ['15', '100', '90', '405', '250', '70'], [26, 40, -30, 56, 30, 30], '展开宽 930 mm　彩板 0.47 mm', 'ความกว้างแผ่คลี่ 930 มม. เมทัลชีท 0.47 มม.', [-1, -1, 1, 1, -1]),
