@@ -84,8 +84,8 @@ const Fab = (() => {
   const plen = P => P.slice(1).reduce((s, p, i) => s + len(sub(p, P[i])), 0);
   const pvc = [add(add(gB, [c8, s8], 80), dn, 0), null]; pvc[1] = add(pvc[0], unit([0.139, -0.99]), 1900); pvc.push(add(pvc[1], [-.707, -.707], 170));
   // 排水：落水管贴框架，从第 2 榀起每 5000；每根落水管处设一道溢水溜槽，与管同轴
-  const DR = { first: 2500, pitch: 5000, side: 80, ow: 100, oh: 50, inv: 40, L: 1290, lip: 15, seat: [500, 1000] };
-  // 溢水溜槽：自天沟外侧立边沿挑臂挑出，槽底高出挑臂顶 40，槽口离弧面板内面 10；托件 L40×40×3 立在 A1 顶面
+  const DR = { first: 2500, pitch: 5000, side: 80, ow: 100, oh: 50, inv: 40, L: 1000, lip: 15, seat: [400, 900] };
+  // 溢水溜槽：自天沟外侧立边沿挑臂挑出，槽底高出挑臂顶 40，水从槽口落到下方弧面板内面；托件 L40×40×3 立在 A1 顶面
   const OV = (() => { const q = (s, h) => add(add(gB, along, s), upw, h), a = DR.inv, b = a + DR.oh, L = DR.L; return { q, floor: [q(0, a - 20), q(0, a), q(L, a), q(L + 4, a - DR.lip)], side: [q(0, a), q(L, a), q(L, b), q(0, b)], seat: DR.seat.map(s => [q(s - 20, a), q(s + 20, a), q(s + 20, a - 3), q(s - 17, a - 3), q(s - 17, 0), q(s - 20, 0)]), sec: pl([-10, 0], [[10, 0], [50, 270], [100, 0], [50, 90], [10, 0]]) }; })();
   const mir = P => P.map(p => [-p[0], p[1]]);
   // ---- 端头封板。端榀外侧面 y=37.5；抗风立柱 x=±750；横梁中心 z=400/1700/2950；50、40 管外移 12.5 与 75 管外侧面平
