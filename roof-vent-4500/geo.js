@@ -5,8 +5,8 @@ const Fab = (() => {
   const add = (p, d, k) => [p[0] + d[0] * k, p[1] + d[1] * k], sub = (p, q) => [p[0] - q[0], p[1] - q[1]], len = d => Math.hypot(d[0], d[1]), unit = d => { const l = len(d); return [d[0] / l, d[1] / l]; };
   const cross = (a, b) => a[0] * b[1] - a[1] * b[0];
   const Z0 = 350, X = 2250, S1 = 75, S2 = 50, S3 = 40, BAY = 2500;
-  // 主体：短柱 TCTZ 内侧边（x=2150）自主梁顶 387；托梁高 HB 暂按 250；主梁 H450×200×6×10，坡 8%
-  const HS = 387, HB = 250, ZS = Z0 - HB, ZR = ZS - HS + .08 * (X - 100);
+  // 主体：托座 TCTZ 低侧边（x=2350）自主梁顶到顶板面 500，托梁顶面与顶板平，气楼柱直接落在上面；主梁 H450×200×6×10，坡 8%
+  const HS = 500, ZR = Z0 - HS + .08 * (X + 100);
   // ---- 弧肋外缘：四段相切圆弧（t 为自圆心起算的角度，逆时针，度）
   const A = { c: [-2800, 2458], R: 1420 }, u = t => [Math.cos(t * D), Math.sin(t * D)];
   const t0 = 107.0, t1 = 206, t2 = 221, RU = 7300, RB = 3375, RC = 2400;
@@ -73,7 +73,7 @@ const Fab = (() => {
   const pl = (p, segs) => { const P = [p]; for (const [l, a] of segs) { const q = P[P.length - 1]; P.push([q[0] + l * Math.cos(a * D), q[1] + l * Math.sin(a * D)]); } return P; };
   const gB = add(P0, [c8, s8], S2 / 2);                            // 天沟底外角 = 立撑内侧面与挑臂顶面交点
   const GUT = [add(add(gB, upw, 135), [c8, s8], 10), add(gB, upw, 135), gB, add(gB, [c8, s8], 160), add(add(gB, [c8, s8], 160), upw, 75), add(add(add(gB, [c8, s8], 160), upw, 75), [c8, s8], 50)];
-  const FL = pl([0, 0], [[15, 252], [100, 270], [90, 213.6], [405, 270], [250, 184.574], [70, 218]]);
+  const FL = pl([0, 0], [[15, 252], [100, 270], [90, 213.6], [250, 270], [250, 184.574], [70, 218]]);
   const fx = -X - S1 / 2 - 5 - FL[2][0], fz = 410 - FL[2][1], FLP = FL.map(p => [p[0] + fx, p[1] + fz]);
   // 主屋面（8%，Z 檩条 220，屋面板肋高 39）：供 Flashing-1 对高
   const RS = .08, cr = Math.cos(Math.atan(RS)), sr = Math.sin(Math.atan(RS)), roof = (x, h) => [x, ZR - RS * Math.abs(x) + h / cr], xw = -2520;
@@ -104,12 +104,13 @@ const Fab = (() => {
     const trimO = [...shell(28), mO], TR = [...trimO, mI, ...shell(-72).slice().reverse()], CO = [mO, mI, [-2273, zb(2273)], [-2373, zb(2373)]];
     // 节点断面：横轴 y（向外为右），竖轴 z；st 钢管 sk 板 et 包边 rf 泛水 gy 主体 fo 泡沫
     const rc4 = (a, b, c, d) => [[a, b], [c, b], [c, d], [a, d]], rib = (z0, z1) => [['sk', [[38, z0], [38, z1]], 2.4], ['sk', [[62, z0], [62, z1]], 1, 1]];
+    const dz = ZR + 115, up_ = P => P.map(p => [p[0], p[1] + dz]); // 底部节点随主屋面高度
     const DT = {
       A: [['p50', rc4(-12.5, -50, 37.5, 0)], ['sk', [[-330, 2], [60, 2]], 2.4], ['sk', [[-330, 26], [60, 26]], 1, 1], ['fo', rc4(-20, 3, 55, 26)], ['fo', rc4(39, -62, 62, -22)], ...rib(-330, -10), ['et', [[56, -72], [64, -72], [64, 28], [-86, 28], [-97, 18]], 2.8]],
       C: [['p75', rc4(-37.5, -75, 37.5, 0)], ['sk', [[-330, 2], [33, 2]], 2.4], ['sk', [[-330, 27], [33, 27]], 1, 1], ...rib(-200, 260), ['rf', [[36, 127], [36, 28], [-114, 28], [-125, 17]], 2.8]],
-      B: [['gy', rc4(-163, 340, 37, 350)], ['gy', rc4(-67, 110, -59, 340)], ['gy', rc4(-163, 100, 37, 110)], ['pl', rc4(-75, 350, 37.5, 360)], ['p75', rc4(-37.5, 360, 37.5, 620)], ['p50', rc4(-12.5, 375, 37.5, 425)], ['sk', [[42, 72], [44, 46], [150, 46], [165, 85], [185, 85], [200, 46], [430, 46]], 2.4], ...rib(105, 620), ['rf', [[36, 236], [36, 86], [236, 86], [260, 54]], 2.8]],
+      B: [['gy', rc4(-163, 340, 37, 350)], ['gy', rc4(-67, 110, -59, 340)], ['gy', rc4(-163, 100, 37, 110)], ['pl', rc4(-75, 350, 37.5, 360)], ['p75', rc4(-37.5, 360, 37.5, 620)], ['p50', rc4(-12.5, 375, 37.5, 425)], ['sk', up_([[42, 72], [44, 46], [150, 46], [165, 85], [185, 85], [200, 46], [430, 46]]), 2.4], ...rib(105 + dz, 620), ['rf', up_([[36, 236], [36, 86], [236, 86], [260, 54]]), 2.8]],
       D: [['sk', [[-20, 38], [70, 38], [82, 62], [96, 62], [108, 38], [330, 38]].map(p => [p[0] + 18, p[1]]), 2.4], ['fl', [[0, -200], [0, 36]], 2.4], ['et', [[-3, 4], [-3, 65], [97, 65]], 2.8]] };
-    return { xE, M: M_, OUT, span, SH, TR, trimO, CO, mO, mI, DT, zb };
+    return { xE, dz, M: M_, OUT, span, SH, TR, trimO, CO, mO, mI, DT, zb };
   })();
   // ---- 纵向斜撑，共 3 道：第 1–2、22–23、42–43 榀之间。v 为离低点榀轴线的距离
   // XB1 柱间：低点在端榀柱脚，高点在第 2 榀柱顶，遇 L1 断开；XB2 屋面（只设端跨）：EP 顶到第 2 榀 C1 顶，贴 R1 底面以下 10
@@ -122,6 +123,6 @@ const Fab = (() => {
     const pr = [[-xE - hx, v0], [-xE + hx, v0], [-X + hx, v1], [-X - hx, v1]], zr = (x, d) => rBot(x)[1] - d / Math.cos(8 * D), L2 = (v1 - v0) / Math.cos(a2) + S2 * Math.tan(a2);
     return { a, b, La: len(a), Lb: len(b), a1: a1 / D, zA, zB, vL: at(935, 0), pr, zr, L2, a2: a2 / D, v0, v1, bay };
   }, BR = BRf(LAY.end), BM = BRf(BAY);
-  return { BR, BM, LAY, END, M, ARC, ND, PL, sOut, PANEL, SL_, LONG, GUT, FLP, FL, CAP, capL: cL, RC: RC_, pvc, shell, plen, mir, top, zTop, Lr, PU, SL, X, Z0, BAY, add, along, dn, upw, ridge, P0, gB, DR, OV, ZP, ROOF, roof, ZR, ZS, HS, HB, u, D, S1, S2, S3, onShell };
+  return { BR, BM, LAY, END, M, ARC, ND, PL, sOut, PANEL, SL_, LONG, GUT, FLP, FL, CAP, capL: cL, RC: RC_, pvc, shell, plen, mir, top, zTop, Lr, PU, SL, X, Z0, BAY, add, along, dn, upw, ridge, P0, gB, DR, OV, ZP, ROOF, roof, ZR, HS, u, D, S1, S2, S3, onShell };
 })();
 if (typeof module !== 'undefined') module.exports = Fab;
