@@ -71,10 +71,10 @@ function init() {
       for (const P of F.OV.seat) { const q = new THREE.Mesh(ext(f(P), .155), mat(0x3a4046)); q.position.z = -i * bay - .025; fl.add(q); } a = y - W; } strip([up(135), up(0)], a, ze, mg, fl); }
      strip(f(F.FLP), .036, ze, mf, fl); for (let i = 1; i < FR; i += 2) { const V3 = f(F.pvc).map(p => new THREE.Vector3(p[0] / 1e3, p[1] / 1e3, -i * bay + F.DR.side / 1e3)), c = new THREE.CurvePath(); c.add(new THREE.LineCurve3(V3[0], V3[1])); c.add(new THREE.LineCurve3(V3[1], V3[2])); fl.add(new THREE.Mesh(new THREE.TubeGeometry(c, 40, .03, 12), mat(0xc98b5a))); } }
   strip(F.CAP.map(p => [p[0], p[1] + 2852]), zs, ze, mf, fl);
-  // 纵向斜撑：两端端跨 + 正中一跨
+  // 纵向斜撑：模型只画两端端跨，正中一跨用文字说明
   { const B = F.BR, hx = (A, C, k) => { const c = [...A, ...C].reduce((s, p) => s.map((v, i) => v + p[i] / 8), [0, 0, 0]), v = [], tri = (a, b, d) => { const u = b.map((x, i) => x - a[i]), w = d.map((x, i) => x - a[i]), n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], s = n.reduce((t, x, i) => t + x * (a[i] - c[i]), 0); v.push(...a, ...(s > 0 ? [...b, ...d] : [...d, ...b])); }, quad = (a, b, d, e) => { tri(a, b, d); tri(a, d, e); };
       quad(...A); quad(...C); for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; quad(A[i], A[j], C[j], C[i]); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); const q = new THREE.Mesh(g, S.m[50]); q.userData = { k, w: 50 }; fr.add(q); S.pick.push(q); };
-    for (const [n, d, rf] of [[0, 1, 1], [Math.floor((FR - 1) / 2), 1, 0], [FR - 1, -1, 1]]) for (const s of [-1, 1]) { const y = v => -(n * bay + d * v / 1e3);
+    for (const [n, d, rf] of [[0, 1, 1], [FR - 1, -1, 1]]) for (const s of [-1, 1]) { const y = v => -(n * bay + d * v / 1e3);
       for (const P of [B.a, B.b]) hx(P.map(p => [s * 2.225, p[1] / 1e3, y(p[0])]), P.map(p => [s * 2.275, p[1] / 1e3, y(p[0])]), 'XB1');
       if (rf) hx(B.pr.map(p => [-s * p[0] / 1e3, B.zr(p[0], 10) / 1e3, y(p[1])]), B.pr.map(p => [-s * p[0] / 1e3, B.zr(p[0], 60) / 1e3, y(p[1])]), 'XB2'); } }
   // 端头：两端都有立柱和横梁；远端封板随围护板显示，近端封板单独开关
