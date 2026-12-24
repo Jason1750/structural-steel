@@ -61,7 +61,7 @@ const Draw = (() => {
       const N = F.ND, n = v => r0(v), xV = n(N.V1[1][0]), xB = n(N.B1[1][0]), zV = n(N.V1[1][1]), zA = n(N.A[1][1]), zK = n(N.K2[1][1]), xA = n(N.A[1][0]), xK = n(N.K2[1][0]);
       const hx = (P, z, off) => P.slice(1).forEach((b, i) => g.dim([P[i], z], [b, z], off, String(Math.abs(b - P[i])))), vz = (P, x, off) => P.slice(1).forEach((b, i) => g.dim([x, P[i]], [x, b], off, String(b - P[i])));
       const gd = P => g.line(P, 'var(--line)', .9, 'stroke-dasharray="8 3 2 3"');
-      g.text([-3620, 2840], '溢水溜槽', 'middle', 0, 0, 'b'); g.text([-3620, 2840], 'รางน้ำล้น', 'middle', 0, 15, 't2');
+      g.text([-3620, 3010], '溢水溜槽', 'middle', 0, 0, 'b'); g.text([-3620, 3010], 'รางน้ำล้น', 'middle', 0, 15, 't2');
       // 顶部三道：总宽 / 弧段与开口 / 节点
       g.dim([-4220, zt], [4220, zt], 106, '8440'); hx([-4220, -1350, 1350, 4220], zt, 78);
       hx([-4220, xV, xB, -1350, -500, 0], zt, 44); hx([0, -xV, 4220], zt, 44);
