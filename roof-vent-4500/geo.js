@@ -111,6 +111,16 @@ const Fab = (() => {
       D: [['sk', [[-20, 38], [70, 38], [82, 62], [96, 62], [108, 38], [330, 38]].map(p => [p[0] + 18, p[1]]), 2.4], ['fl', [[0, -200], [0, 36]], 2.4], ['et', [[-3, 4], [-3, 65], [97, 65]], 2.8]] };
     return { xE, M: M_, OUT, span, SH, TR, trimO, CO, mO, mI, DT, zb };
   })();
-  return { END, M, ARC, ND, PL, sOut, PANEL, SL_, LONG, GUT, FLP, FL, CAP, capL: cL, RC: RC_, pvc, shell, plen, mir, top, zTop, Lr, PU, SL, X, Z0, BAY, add, along, dn, upw, ridge, P0, gB, DR, OV, ZP, ROOF, roof, ZR, ZS, HS, HB, u, D, S1, S2, S3, onShell };
+  // ---- 纵向斜撑，共 3 道：两端端跨 + 正中一跨。v 为离低点榀轴线的距离
+  // XB1 柱间：低点在端榀柱脚，高点在第 2 榀柱顶，遇 L1 断开；XB2 屋面（只设端跨）：EP 顶到第 2 榀 C1 顶，贴 R1 底面以下 10
+  const BR = (() => {
+    const v0 = S1 / 2, v1 = BAY - S1 / 2, zA = 405, zB = 2320, k = (zB - zA) / (v1 - v0), a1 = Math.atan(k), hv = S2 / 2 / Math.cos(a1), z = (v, o) => zA + k * (v - v0) + o * hv, at = (zz, o) => v0 + (zz - o * hv - zA) / k;
+    const a = [[v0, z(v0, -1)], [at(910, -1), 910], [at(910, 1), 910], [v0, z(v0, 1)]], b = [[at(960, -1), 960], [v1, z(v1, -1)], [v1, z(v1, 1)], [at(960, 1), 960]];
+    const len = P => { const c = Math.cos(a1), s = Math.sin(a1), q = P.map(p => p[0] * c + p[1] * s); return Math.max(...q) - Math.min(...q); };
+    const xE = 750, dx = (X - xE) / Math.cos(SL * D || 0), a2 = Math.atan((X - xE) / Math.cos(8 * D) / (v1 - v0)), hx = S2 / 2 / Math.cos(a2) * Math.cos(8 * D);
+    const pr = [[-xE - hx, v0], [-xE + hx, v0], [-X + hx, v1], [-X - hx, v1]], zr = (x, d) => rBot(x)[1] - d / Math.cos(8 * D), L2 = (v1 - v0) / Math.cos(a2) + S2 * Math.tan(a2);
+    return { a, b, La: len(a), Lb: len(b), a1: a1 / D, zA, zB, vL: at(935, 0), pr, zr, L2, a2: a2 / D, v0, v1 };
+  })();
+  return { BR, END, M, ARC, ND, PL, sOut, PANEL, SL_, LONG, GUT, FLP, FL, CAP, capL: cL, RC: RC_, pvc, shell, plen, mir, top, zTop, Lr, PU, SL, X, Z0, BAY, add, along, dn, upw, ridge, P0, gB, DR, OV, ZP, ROOF, roof, ZR, ZS, HS, HB, u, D, S1, S2, S3, onShell };
 })();
 if (typeof module !== 'undefined') module.exports = Fab;
