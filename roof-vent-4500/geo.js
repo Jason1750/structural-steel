@@ -84,7 +84,7 @@ const Fab = (() => {
   const plen = P => P.slice(1).reduce((s, p, i) => s + len(sub(p, P[i])), 0);
   const pvc = [add(add(gB, [c8, s8], 80), dn, 0), null]; pvc[1] = add(pvc[0], unit([0.139, -0.99]), 1900); pvc.push(add(pvc[1], [-.707, -.707], 170));
   // 排水：落水管贴框架，从第 2 榀起每 5000；每根落水管处设一道溢水溜槽，与管同轴
-  const DR = { first: 2500, pitch: 5000, side: 80, ow: 100, oh: 50, inv: 40, L: 1000, lip: 15, seat: [400, 900] };
+  const DR = { first: 2000, pitch: 5000, side: 80, ow: 100, oh: 50, inv: 40, L: 1000, lip: 15, seat: [400, 900] };
   // 溢水溜槽：自天沟外侧立边沿挑臂挑出，槽底高出挑臂顶 40，水从槽口落到下方弧面板内面；托件 L40×40×3 立在 A1 顶面
   const OV = (() => { const q = (s, h) => add(add(gB, along, s), upw, h), a = DR.inv, b = a + DR.oh, L = DR.L; return { q, floor: [q(0, a - 20), q(0, a), q(L, a), q(L + 4, a - DR.lip)], side: [q(0, a), q(L, a), q(L, b), q(0, b)], seat: DR.seat.map(s => [q(s - 20, a), q(s + 20, a), q(s + 20, a - 3), q(s - 17, a - 3), q(s - 17, 0), q(s - 20, 0)]), sec: pl([-10, 0], [[10, 0], [50, 270], [100, 0], [50, 90], [10, 0]]) }; })();
   const mir = P => P.map(p => [-p[0], p[1]]);
@@ -111,16 +111,17 @@ const Fab = (() => {
       D: [['sk', [[-20, 38], [70, 38], [82, 62], [96, 62], [108, 38], [330, 38]].map(p => [p[0] + 18, p[1]]), 2.4], ['fl', [[0, -200], [0, 36]], 2.4], ['et', [[-3, 4], [-3, 65], [97, 65]], 2.8]] };
     return { xE, M: M_, OUT, span, SH, TR, trimO, CO, mO, mI, DT, zb };
   })();
-  // ---- 纵向斜撑，共 3 道：两端端跨 + 正中一跨。v 为离低点榀轴线的距离
+  // ---- 纵向斜撑，共 3 道：第 1–2、22–23、42–43 榀之间。v 为离低点榀轴线的距离
   // XB1 柱间：低点在端榀柱脚，高点在第 2 榀柱顶，遇 L1 断开；XB2 屋面（只设端跨）：EP 顶到第 2 榀 C1 顶，贴 R1 底面以下 10
-  const BR = (() => {
-    const v0 = S1 / 2, v1 = BAY - S1 / 2, zA = 405, zB = 2320, k = (zB - zA) / (v1 - v0), a1 = Math.atan(k), hv = S2 / 2 / Math.cos(a1), z = (v, o) => zA + k * (v - v0) + o * hv, at = (zz, o) => v0 + (zz - o * hv - zA) / k;
+  // 总长 104000 = 2000 + 40×2500 + 2000，43 榀；BR 端跨 2000，BM 正中跨 2500
+  const LAY = { n: 43, end: 2000, mid: 40, L: 104000 }, BRf = bay => {
+    const v0 = S1 / 2, v1 = bay - S1 / 2, zA = 405, zB = 2320, k = (zB - zA) / (v1 - v0), a1 = Math.atan(k), hv = S2 / 2 / Math.cos(a1), z = (v, o) => zA + k * (v - v0) + o * hv, at = (zz, o) => v0 + (zz - o * hv - zA) / k;
     const a = [[v0, z(v0, -1)], [at(910, -1), 910], [at(910, 1), 910], [v0, z(v0, 1)]], b = [[at(960, -1), 960], [v1, z(v1, -1)], [v1, z(v1, 1)], [at(960, 1), 960]];
     const len = P => { const c = Math.cos(a1), s = Math.sin(a1), q = P.map(p => p[0] * c + p[1] * s); return Math.max(...q) - Math.min(...q); };
     const xE = 750, dx = (X - xE) / Math.cos(SL * D || 0), a2 = Math.atan((X - xE) / Math.cos(8 * D) / (v1 - v0)), hx = S2 / 2 / Math.cos(a2) * Math.cos(8 * D);
     const pr = [[-xE - hx, v0], [-xE + hx, v0], [-X + hx, v1], [-X - hx, v1]], zr = (x, d) => rBot(x)[1] - d / Math.cos(8 * D), L2 = (v1 - v0) / Math.cos(a2) + S2 * Math.tan(a2);
-    return { a, b, La: len(a), Lb: len(b), a1: a1 / D, zA, zB, vL: at(935, 0), pr, zr, L2, a2: a2 / D, v0, v1 };
-  })();
-  return { BR, END, M, ARC, ND, PL, sOut, PANEL, SL_, LONG, GUT, FLP, FL, CAP, capL: cL, RC: RC_, pvc, shell, plen, mir, top, zTop, Lr, PU, SL, X, Z0, BAY, add, along, dn, upw, ridge, P0, gB, DR, OV, ZP, ROOF, roof, ZR, ZS, HS, HB, u, D, S1, S2, S3, onShell };
+    return { a, b, La: len(a), Lb: len(b), a1: a1 / D, zA, zB, vL: at(935, 0), pr, zr, L2, a2: a2 / D, v0, v1, bay };
+  }, BR = BRf(LAY.end), BM = BRf(BAY);
+  return { BR, BM, LAY, END, M, ARC, ND, PL, sOut, PANEL, SL_, LONG, GUT, FLP, FL, CAP, capL: cL, RC: RC_, pvc, shell, plen, mir, top, zTop, Lr, PU, SL, X, Z0, BAY, add, along, dn, upw, ridge, P0, gB, DR, OV, ZP, ROOF, roof, ZR, ZS, HS, HB, u, D, S1, S2, S3, onShell };
 })();
 if (typeof module !== 'undefined') module.exports = Fab;
